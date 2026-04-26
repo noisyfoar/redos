@@ -1,0 +1,17 @@
+{% extends 'notes/base.html' %}
+
+{% block content %}
+    <h2>{% if note %}Редактировать заметку{% else %}Новая заметка{% endif %}</h2>
+    
+    <form method="post">
+        {% csrf_token %}
+        <label for="title">Заголовок:</label>
+        <input type="text" id="title" name="title" value="{{ note.title|default:'' }}" required>
+        
+        <label for="content">Содержимое:</label>
+        <textarea id="content" name="content" required>{{ note.content|default:'' }}</textarea>
+        
+        <button type="submit" class="btn">{% if note %}Сохранить{% else %}Создать{% endif %}</button>
+        <a href="{% url 'note_list' %}" class="btn">Отмена</a>
+    </form>
+{% endblock %}
